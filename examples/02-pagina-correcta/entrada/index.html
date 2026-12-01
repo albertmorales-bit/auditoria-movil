@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#134e4a">
+  <title>Calculadora de hipoteca (bien hecha para móvil)</title>
+  <style>
+    body { margin: 0; font-family: system-ui, sans-serif; font-size: 16px; line-height: 1.5; }
+    .hero { min-height: 100vh; min-height: 100svh; padding: 16px; }
+    .hero img { display: block; width: 100%; height: auto; }
+    .calc { padding: 16px; display: grid; gap: 12px; }
+    .field-row { display: grid; grid-template-columns: 1fr; gap: 12px; }
+    @media (min-width: 480px) { .field-row { grid-template-columns: 1.6fr 1fr; } }
+    label { display: grid; gap: 4px; }
+    input, select { font-size: 16px; width: 100%; box-sizing: border-box; padding: 10px; min-height: 44px; }
+    .pasos { display: flex; gap: 8px; }
+    .pasos button { min-width: 44px; min-height: 44px; font-size: 18px; }
+    @media (hover: hover) { button:hover { opacity: .8; } }
+    .resultado { max-width: 420px; padding: 12px; background: #eef; }
+    p { padding: 0 16px; }
+    .pie { font-size: 14px; padding: 16px 16px calc(96px + env(safe-area-inset-bottom)); }
+    .pie a { display: inline-block; padding: 12px 4px; }
+    .barra-fija { position: fixed; bottom: 0; left: 0; right: 0; padding: 12px 16px calc(12px + env(safe-area-inset-bottom)); background: #134e4a; color: #fff; display: flex; justify-content: space-between; align-items: center; }
+    .barra-fija button { min-height: 44px; padding: 0 16px; font-size: 16px; }
+    canvas { display: block; width: 100%; height: 220px; }
+  </style>
+</head>
+<body>
+  <header class="hero">
+    <h1>Calcula tu hipoteca</h1>
+    <img src="data:image/gif;base64,R0lGODlhAQABAAAAACw=" width="640" height="360" alt="">
+  </header>
+  <main>
+    <form class="calc">
+      <div class="field-row">
+        <label>Precio de la vivienda
+          <input type="text" inputmode="decimal" name="precio" value="250.000">
+        </label>
+        <label>Comunidad
+          <select name="ccaa">
+            <option>Madrid (6 %)</option>
+            <option>C. Valenciana (10 %)</option>
+          </select>
+        </label>
+      </div>
+      <label>Plazo (años)
+        <input type="text" inputmode="numeric" name="plazo" placeholder="Ej.: 30">
+      </label>
+      <div class="pasos">
+        <button type="button" aria-label="Restar un año">−</button>
+        <button type="button" aria-label="Sumar un año">+</button>
+      </div>
+    </form>
+    <div class="resultado">Cuota mensual estimada: 1.054,23 €</div>
+    <p>Resultado orientativo según los datos del formulario. Consulta la <a href="#metodo">metodología completa del cálculo</a> antes de decidir.</p>
+    <canvas id="grafico"></canvas>
+  </main>
+  <footer class="pie"><a href="#legal">Aviso legal</a> · <a href="#privacidad">Privacidad</a></footer>
+  <div class="barra-fija">Cuota: 1.054 € <button type="button">Ver detalle</button></div>
+  <script>
+    // Resolución del canvas según su ancho real y la densidad de píxeles.
+    const cv = document.getElementById('grafico');
+    const ajustar = () => {
+      const r = cv.getBoundingClientRect(), d = window.devicePixelRatio || 1;
+      cv.width = Math.round(r.width * d); cv.height = Math.round(r.height * d);
+      const ctx = cv.getContext('2d'); ctx.scale(d, d); ctx.font = '12px sans-serif';
+      ctx.fillText('Capital pendiente', 10, 20);
+    };
+    ajustar(); addEventListener('resize', ajustar);
+  </script>
+</body>
+</html>

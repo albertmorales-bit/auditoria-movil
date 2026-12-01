@@ -1,0 +1,31 @@
+{
+  "herramienta": "auditoria-movil",
+  "tipo": "navegador",
+  "version": "1.1.0",
+  "url": "http://localhost:8342/examples/02-pagina-correcta/entrada/index.html",
+  "titulo": "Calculadora de hipoteca (bien hecha para móvil)",
+  "viewport": {
+    "ancho": 390,
+    "alto": 844,
+    "dpr": 2,
+    "orientacion": "vertical"
+  },
+  "anchoDocumento": 390,
+  "scrollLateral": false,
+  "totales": {},
+  "recortados": {},
+  "canvas": [
+    {
+      "selector": "canvas#grafico",
+      "internoPx": 780,
+      "pantallaPx": 390
+    }
+  ],
+  "resumen": {
+    "error": 0,
+    "aviso": 0,
+    "info": 0
+  },
+  "hallazgos": [],
+  "control": "7ac3721e"
+}

@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#0f3d3a">
+  <title>Casos que solo fallan en tablet o en apaisado</title>
+  <style>
+    body { margin: 0; font-family: Arial, sans-serif; font-size: 16px; line-height: 1.5; }
+    /* Cabecera y barra inferior fijas: 168 px en total. En vertical tapan ~20 %; en apaisado (390 px de alto), ~43 %. */
+    .cabecera { position: fixed; top: 0; left: 0; right: 0; height: 72px; background: #0f3d3a; color: #fff; display: flex; align-items: center; padding: 0 16px; }
+    .insignia { font-size: 10px; background: #fff; color: #0f3d3a; padding: 2px 6px; border-radius: 8px; margin-left: 8px; }
+    .barra { position: fixed; bottom: 0; left: 0; right: 0; height: 96px; background: #0f3d3a; display: flex; align-items: center; padding: 0 16px; }
+    .barra button { min-height: 48px; padding: 0 20px; font-size: 16px; }
+    main { padding: 88px 16px 112px; }
+    /* Una columna hasta 559 px y dos desde 560: a 600 px el desplegable queda estrecho. */
+    .fila { display: grid; grid-template-columns: 1fr; gap: 16px; }
+    @media (min-width: 560px) { .fila { grid-template-columns: 1fr 1fr; } }
+    label { display: grid; gap: 4px; }
+    input, select { font-size: 16px; min-height: 48px; box-sizing: border-box; width: 100%; padding: 0 12px; }
+    /* Resumen sticky de 120 px: ~15 % en vertical, ~31 % en apaisado. */
+    .resumen { position: sticky; top: 72px; height: 120px; background: #e6f2f1; margin: 16px 0; padding: 12px; box-sizing: border-box; }
+    /* Rango «desde / hasta» apilado: campos de 40 px de alto separados solo 4 px. */
+    .rango { display: flex; flex-direction: column; gap: 4px; }
+    .rango input { min-height: 40px; height: 40px; }
+    /* Iconos de 20 px: uno a 1 px de un botón grande (falla el círculo de 24 px) y otro bien separado (pasa). */
+    .acciones { display: flex; align-items: center; gap: 1px; margin: 24px 0; }
+    .acciones .grande { width: 120px; height: 48px; font-size: 16px; }
+    .icono { width: 20px; height: 20px; padding: 0; font-size: 12px; }
+    .suelto { margin: 24px 0; }
+    /* Mapa que no deja desplazar en vertical: 360 px de alto. En vertical queda sitio fuera para deslizar (aviso);
+       en apaisado (390 px de alto) llena la pantalla y atrapa el scroll (error). */
+    .mapa { touch-action: none; height: 360px; background: #dfe9e8; margin: 24px 0; }
+    .relleno { height: 900px; }
+  </style>
+</head>
+<body>
+  <header class="cabecera">Calculadora <span class="insignia">NUEVO</span></header>
+  <main>
+    <h1>Gastos de compra</h1>
+    <div class="fila">
+      <label>Precio de la vivienda
+        <input type="text" inputmode="decimal" value="250.000">
+      </label>
+      <label>Comunidad
+        <select>
+          <option>Comunidad Valenciana (ITP 9 %)</option>
+          <option>Madrid (ITP 6 %)</option>
+        </select>
+      </label>
+    </div>
+    <div class="resumen">Total de gastos: 27.150 €</div>
+    <p>Rango de precio:</p>
+    <div class="rango">
+      <input type="text" inputmode="decimal" aria-label="Desde" value="100.000">
+      <input type="text" inputmode="decimal" aria-label="Hasta" value="300.000">
+    </div>
+    <div class="acciones">
+      <button type="button" class="grande">Calcular</button>
+      <button type="button" class="icono" aria-label="Ayuda">?</button>
+    </div>
+    <div class="suelto"><button type="button" class="icono" aria-label="Información">i</button></div>
+    <div class="mapa" role="img" aria-label="Mapa de precios"></div>
+    <div class="relleno"></div>
+  </main>
+  <div class="barra"><button type="button">Ver desglose</button></div>
+</body>
+</html>

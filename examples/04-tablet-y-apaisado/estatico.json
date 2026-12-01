@@ -1,0 +1,22 @@
+{
+  "herramienta": "auditoria-movil",
+  "tipo": "estatico",
+  "version": "1.0.0",
+  "raiz": "examples/04-tablet-y-apaisado/entrada",
+  "archivos": 1,
+  "resumen": {
+    "error": 0,
+    "aviso": 1,
+    "info": 0
+  },
+  "hallazgos": [
+    {
+      "id": "E10",
+      "gravedad": "aviso",
+      "archivo": "index.html",
+      "linea": 12,
+      "mensaje": "font-size: 10px = 10 px en móvil: por debajo del mínimo de Apple (11 pt).",
+      "evidencia": ".insignia { font-size: 10px }"
+    }
+  ]
+}

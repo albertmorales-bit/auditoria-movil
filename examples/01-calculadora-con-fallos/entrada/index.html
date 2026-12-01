@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, viewport-fit=cover">
+  <title>Calculadora de hipoteca (con fallos a propósito)</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header class="hero">
+    <h1>Calcula tu hipoteca</h1>
+    <img src="data:image/gif;base64,R0lGODlhAQABAAAAACw=" alt="">
+  </header>
+
+  <main>
+    <form class="calc">
+      <div class="field-row">
+        <label>Precio de la vivienda
+          <input type="number" name="precio" value="250000">
+        </label>
+        <label>Comunidad
+          <select name="ccaa">
+            <option>Madrid (ITP 6 %)</option>
+            <option>Comunidad Valenciana (ITP 10 %)</option>
+          </select>
+        </label>
+      </div>
+      <label>Plazo
+        <input type="text" name="plazo" placeholder="Número de años del préstamo hipotecario">
+      </label>
+      <div class="pasos">
+        <button type="button" class="mini">−</button>
+        <button type="button" class="mini">+</button>
+      </div>
+    </form>
+
+    <div class="tabla-fija">Cuota mensual estimada: 1.054,23 €</div>
+    <p class="etiqueta">Resultado orientativo según los datos introducidos en el formulario de arriba.</p>
+    <canvas id="grafico" width="900" height="320"></canvas>
+  </main>
+
+  <footer class="pie">© 2026 Ejemplo · Aviso legal · Privacidad</footer>
+  <div class="barra-fija">Cuota: 1.054 € <button type="button">Ver detalle</button></div>
+  <div class="cookies">Usamos cookies propias y de terceros para analizar el tráfico. <button type="button">Aceptar</button></div>
+
+  <script>
+    const c = document.getElementById('grafico').getContext('2d');
+    c.font = '11px sans-serif';
+    c.fillText('Capital pendiente', 10, 20);
+  </script>
+</body>
+</html>

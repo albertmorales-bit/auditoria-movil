@@ -1,0 +1,39 @@
+{
+  "herramienta": "auditoria-movil",
+  "tipo": "navegador",
+  "version": "1.1.0",
+  "url": "http://localhost:8342/examples/03-falsos-positivos/entrada/index.html",
+  "titulo": "Casos que NO deben dar fallo",
+  "viewport": {
+    "ancho": 390,
+    "alto": 844,
+    "dpr": 2,
+    "orientacion": "vertical"
+  },
+  "anchoDocumento": 390,
+  "scrollLateral": false,
+  "totales": {
+    "R10": 1
+  },
+  "recortados": {},
+  "canvas": [],
+  "resumen": {
+    "error": 0,
+    "aviso": 0,
+    "info": 1
+  },
+  "hallazgos": [
+    {
+      "id": "R10",
+      "gravedad": "info",
+      "selector": "main#principal > div.tabla:nth-of-type(1)",
+      "texto": "Año Cuota Intereses Capital Pendiente 1 12.650 € 7.312 € 5.3",
+      "mensaje": "Contenedor que se desliza en horizontal: confirma a mano que se nota (sombra, flecha, fila cortada).",
+      "datos": {
+        "visible": 358,
+        "contenido": 600
+      }
+    }
+  ],
+  "control": "1dfdd3bf"
+}

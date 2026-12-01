@@ -1,0 +1,16 @@
+/* Hoja con fallos móviles a propósito para el ejemplo 01 */
+body { margin: 0; font-family: system-ui, sans-serif; font-size: 16px; }
+.hero { min-height: 100vh; padding: 16px; }
+.hero img { display: block; width: 120px; }
+.calc { padding: 16px; }
+.field-row { display: grid; grid-template-columns: 1.6fr 1fr; gap: 8px; }
+input, select { font-size: 14px; width: 100%; box-sizing: border-box; padding: 8px; }
+.mini { width: 28px; height: 28px; padding: 0; }
+.pasos { display: flex; gap: 2px; }
+a:hover, button:hover { opacity: .8; }
+.tabla-fija { width: 420px; padding: 12px; background: #eef; }
+.etiqueta { font-size: 13px; padding: 0 16px; }
+#grafico { width: 100%; }
+.pie { font-size: 10px; padding: 16px 16px 200px; }
+.barra-fija { position: fixed; bottom: 0; left: 0; right: 0; height: 120px; background: #134; color: #fff; }
+.cookies { position: fixed; top: 0; left: 0; right: 0; height: 260px; background: #fff; box-shadow: 0 2px 8px #0003; }
