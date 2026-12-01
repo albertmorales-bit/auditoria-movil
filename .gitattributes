@@ -1,0 +1,2 @@
+# Saltos de línea LF siempre: los informes de ejemplo se comparan byte a byte en los tests.
+* text=auto eol=lf
