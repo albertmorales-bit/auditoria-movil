@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#1e293b">
+  <title>Casos que NO deben dar fallo</title>
+  <style>
+    body { margin: 0; font-family: system-ui, sans-serif; font-size: 16px; line-height: 1.5; }
+    main { padding: 16px; }
+    /* Texto solo para lectores de pantalla: invisible a propósito */
+    .sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+    /* Menú fuera de pantalla: fijo y desplazado, no provoca scroll */
+    .menu { position: fixed; top: 0; right: 0; width: 280px; height: 100%; transform: translateX(100%); background: #1e293b; }
+    .menu a { display: block; padding: 14px 16px; color: #fff; }
+    /* Tabla ancha dentro de su propio contenedor deslizable */
+    .tabla { overflow-x: auto; }
+    table { min-width: 600px; border-collapse: collapse; }
+    td, th { padding: 12px; font-size: 15px; }
+    /* Casilla pequeña pero con etiqueta grande: se toca la etiqueta */
+    .check { display: flex; align-items: center; gap: 12px; min-height: 44px; }
+    .check input { width: 18px; height: 18px; }
+    @media (min-width: 900px) { .ancho-escritorio { width: 860px; } }
+    /* Enlace de salto escondido arriba hasta recibir el foco */
+    .skip-link { position: absolute; top: -100px; left: 16px; padding: 8px; }
+    .skip-link:focus { top: 8px; }
+    /* Barra fija abajo: pasa por encima del contenido al hacer scroll, no lo «pisa» */
+    .barra { position: fixed; bottom: 0; left: 0; right: 0; padding: 8px 16px; background: #1e293b; }
+    .barra button { min-height: 44px; width: 100%; font-size: 16px; }
+    details input { font-size: 16px; min-height: 44px; width: 100%; box-sizing: border-box; }
+    summary { min-height: 44px; display: flex; align-items: center; }
+    main { padding-bottom: 96px; }
+  </style>
+</head>
+<body>
+  <a class="skip-link" href="#principal">Saltar al contenido</a>
+  <nav class="menu" aria-hidden="true"><a href="#a">Inicio</a><a href="#b">Calculadoras</a></nav>
+  <div class="barra"><button type="button">Calcular</button></div>
+  <main id="principal">
+    <h1>Casos límite<span class="sr-only"> para lectores de pantalla</span></h1>
+    <p>Este párrafo tiene un <a href="#enlace">enlace dentro del texto</a> que es pequeño pero entra en la excepción de WCAG 2.5.8 para enlaces en línea.</p>
+    <label class="check"><input type="checkbox" name="acepto"> Acepto recibir el informe por correo</label>
+    <div class="tabla">
+      <table>
+        <tr><th>Año</th><th>Cuota</th><th>Intereses</th><th>Capital</th><th>Pendiente</th></tr>
+        <tr><td>1</td><td>12.650 €</td><td>7.312 €</td><td>5.338 €</td><td>244.662 €</td></tr>
+      </table>
+    </div>
+    <div class="ancho-escritorio">Bloque que solo es ancho en escritorio.</div>
+    <!-- Desplegable cerrado: sus campos no se ven y no deben medirse -->
+    <details>
+      <summary>Opciones avanzadas</summary>
+      <label>Comisión de apertura <input type="text" inputmode="decimal" value="0"></label>
+      <button type="button" style="width:20px;height:20px">x</button>
+    </details>
+  </main>
+</body>
+</html>

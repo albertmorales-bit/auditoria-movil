@@ -1,0 +1,135 @@
+{
+  "herramienta": "auditoria-movil",
+  "tipo": "navegador",
+  "version": "1.1.0",
+  "url": "http://localhost:8342/examples/04-tablet-y-apaisado/entrada/index.html",
+  "titulo": "Casos que solo fallan en tablet o en apaisado",
+  "viewport": {
+    "ancho": 600,
+    "alto": 900,
+    "dpr": 2,
+    "orientacion": "vertical"
+  },
+  "anchoDocumento": 600,
+  "scrollLateral": false,
+  "totales": {
+    "R2b": 3,
+    "R2a": 1,
+    "R4c": 1,
+    "R5c": 1,
+    "R11": 1,
+    "R13": 2
+  },
+  "recortados": {},
+  "canvas": [],
+  "resumen": {
+    "error": 2,
+    "aviso": 5,
+    "info": 2
+  },
+  "hallazgos": [
+    {
+      "id": "R2b",
+      "gravedad": "info",
+      "selector": "body > main > div.rango:nth-of-type(3) > input:nth-of-type(1)",
+      "texto": "Desde",
+      "mensaje": "Objetivo de 568×40 px: por debajo de 44 px (Apple por defecto, WCAG 2.5.5 AAA).",
+      "datos": {
+        "ancho": 568,
+        "alto": 40
+      }
+    },
+    {
+      "id": "R2b",
+      "gravedad": "info",
+      "selector": "body > main > div.rango:nth-of-type(3) > input:nth-of-type(2)",
+      "texto": "Hasta",
+      "mensaje": "Objetivo de 568×40 px: por debajo de 44 px (Apple por defecto, WCAG 2.5.5 AAA).",
+      "datos": {
+        "ancho": 568,
+        "alto": 40
+      }
+    },
+    {
+      "id": "R2a",
+      "gravedad": "error",
+      "selector": "body > main > div.acciones:nth-of-type(4) > button.icono:nth-of-type(2)",
+      "texto": "Ayuda",
+      "mensaje": "Objetivo de 20×20 px: su círculo de 24 px corta otro objetivo (WCAG 2.5.8).",
+      "datos": {
+        "ancho": 20,
+        "alto": 20,
+        "vecino": "body > main > div.acciones:nth-of-type(4) > button.grande:nth-of-type(1)"
+      }
+    },
+    {
+      "id": "R2b",
+      "gravedad": "aviso",
+      "selector": "body > main > div.suelto:nth-of-type(5) > button.icono",
+      "texto": "Información",
+      "mensaje": "Objetivo de 20×20 px: por debajo del mínimo de Apple (28 pt).",
+      "datos": {
+        "ancho": 20,
+        "alto": 20
+      }
+    },
+    {
+      "id": "R4c",
+      "gravedad": "aviso",
+      "selector": "body > header.cabecera > span.insignia",
+      "texto": "NUEVO",
+      "mensaje": "Microetiqueta a 10 px: por debajo del mínimo de Apple (11 pt).",
+      "datos": {
+        "fontSize": 10
+      }
+    },
+    {
+      "id": "R5c",
+      "gravedad": "error",
+      "selector": "main > div.fila:nth-of-type(1) > label:nth-of-type(2) > select",
+      "texto": "Comunidad Valenciana (ITP 9 %)",
+      "mensaje": "El desplegable corta la opción elegida «Comunidad Valenciana (ITP 9 %)».",
+      "datos": {
+        "textoPx": 236.3,
+        "utilPx": 226
+      }
+    },
+    {
+      "id": "R11",
+      "gravedad": "aviso",
+      "selector": "body > main > div.mapa:nth-of-type(6)",
+      "texto": "Mapa de precios",
+      "mensaje": "touch-action: none en una zona de 568×360 px: el scroll vertical no arranca si el gesto empieza ahí (queda sitio fuera para desplazarse).",
+      "datos": {
+        "touchAction": "none",
+        "ancho": 568,
+        "alto": 360
+      }
+    },
+    {
+      "id": "R13",
+      "gravedad": "aviso",
+      "selector": "body > main > div.rango:nth-of-type(3) > input:nth-of-type(1)",
+      "texto": "Desde",
+      "mensaje": "Separado 4 px de otro control (Material recomienda ≥ 8 dp entre objetivos).",
+      "datos": {
+        "otro": "body > main > div.rango:nth-of-type(3) > input:nth-of-type(2)",
+        "eje": "vertical",
+        "hueco": 4
+      }
+    },
+    {
+      "id": "R13",
+      "gravedad": "aviso",
+      "selector": "body > main > div.acciones:nth-of-type(4) > button.grande:nth-of-type(1)",
+      "texto": "Calcular",
+      "mensaje": "Separado 1 px de otro control (Material recomienda ≥ 8 dp entre objetivos).",
+      "datos": {
+        "otro": "body > main > div.acciones:nth-of-type(4) > button.icono:nth-of-type(2)",
+        "eje": "horizontal",
+        "hueco": 1
+      }
+    }
+  ],
+  "control": "238d1511"
+}

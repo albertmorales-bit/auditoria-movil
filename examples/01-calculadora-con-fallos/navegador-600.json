@@ -1,0 +1,257 @@
+{
+  "herramienta": "auditoria-movil",
+  "tipo": "navegador",
+  "version": "1.1.0",
+  "url": "http://localhost:8342/examples/01-calculadora-con-fallos/entrada/index.html",
+  "titulo": "Calculadora de hipoteca (con fallos a propósito)",
+  "viewport": {
+    "ancho": 600,
+    "alto": 900,
+    "dpr": 2,
+    "orientacion": "vertical"
+  },
+  "anchoDocumento": 600,
+  "scrollLateral": false,
+  "totales": {
+    "R9": 1,
+    "R2b": 7,
+    "R3": 3,
+    "R4b": 1,
+    "R4a": 1,
+    "R5d": 1,
+    "R6": 1,
+    "R7a": 1,
+    "R13": 3
+  },
+  "recortados": {},
+  "canvas": [
+    {
+      "selector": "canvas#grafico",
+      "internoPx": 900,
+      "pantallaPx": 600
+    }
+  ],
+  "resumen": {
+    "error": 6,
+    "aviso": 8,
+    "info": 5
+  },
+  "hallazgos": [
+    {
+      "id": "R9",
+      "gravedad": "error",
+      "selector": null,
+      "mensaje": "maximum-scale=1 impide ampliar al 200 %.",
+      "datos": {
+        "content": "width=device-width, initial-scale=1, maximum-scale=1, viewport-fit=cover"
+      }
+    },
+    {
+      "id": "R2b",
+      "gravedad": "info",
+      "selector": "form.calc > div.field-row:nth-of-type(1) > label:nth-of-type(1) > input",
+      "texto": "250000",
+      "mensaje": "Objetivo de 344.6×36 px: por debajo de 44 px (Apple por defecto, WCAG 2.5.5 AAA).",
+      "datos": {
+        "ancho": 344.6,
+        "alto": 36
+      }
+    },
+    {
+      "id": "R2b",
+      "gravedad": "info",
+      "selector": "form.calc > div.field-row:nth-of-type(1) > label:nth-of-type(2) > select",
+      "texto": "Madrid (ITP 6 %)",
+      "mensaje": "Objetivo de 215.4×36 px: por debajo de 44 px (Apple por defecto, WCAG 2.5.5 AAA).",
+      "datos": {
+        "ancho": 215.4,
+        "alto": 36
+      }
+    },
+    {
+      "id": "R2b",
+      "gravedad": "info",
+      "selector": "main > form.calc > label > input",
+      "texto": "Número de años del préstamo hipotecario",
+      "mensaje": "Objetivo de 568×36 px: por debajo de 44 px (Apple por defecto, WCAG 2.5.5 AAA).",
+      "datos": {
+        "ancho": 568,
+        "alto": 36
+      }
+    },
+    {
+      "id": "R2b",
+      "gravedad": "info",
+      "selector": "main > form.calc > div.pasos:nth-of-type(2) > button.mini:nth-of-type(1)",
+      "texto": "−",
+      "mensaje": "Objetivo de 28×28 px: por debajo de 44 px (Apple por defecto, WCAG 2.5.5 AAA).",
+      "datos": {
+        "ancho": 28,
+        "alto": 28
+      }
+    },
+    {
+      "id": "R2b",
+      "gravedad": "info",
+      "selector": "main > form.calc > div.pasos:nth-of-type(2) > button.mini:nth-of-type(2)",
+      "texto": "+",
+      "mensaje": "Objetivo de 28×28 px: por debajo de 44 px (Apple por defecto, WCAG 2.5.5 AAA).",
+      "datos": {
+        "ancho": 28,
+        "alto": 28
+      }
+    },
+    {
+      "id": "R2b",
+      "gravedad": "aviso",
+      "selector": "body > div.barra-fija:nth-of-type(1) > button",
+      "texto": "Ver detalle",
+      "mensaje": "Objetivo de 79×21 px: por debajo del mínimo de Apple (28 pt).",
+      "datos": {
+        "ancho": 79,
+        "alto": 21
+      }
+    },
+    {
+      "id": "R2b",
+      "gravedad": "aviso",
+      "selector": "body > div.cookies:nth-of-type(2) > button",
+      "texto": "Aceptar",
+      "mensaje": "Objetivo de 62×21 px: por debajo del mínimo de Apple (28 pt).",
+      "datos": {
+        "ancho": 62,
+        "alto": 21
+      }
+    },
+    {
+      "id": "R3",
+      "gravedad": "error",
+      "selector": "form.calc > div.field-row:nth-of-type(1) > label:nth-of-type(1) > input",
+      "texto": "250000",
+      "mensaje": "Letra del campo a 14 px: Safari en iOS amplía la página al tocarlo (necesita ≥ 16 px).",
+      "datos": {
+        "fontSize": 14
+      }
+    },
+    {
+      "id": "R3",
+      "gravedad": "error",
+      "selector": "form.calc > div.field-row:nth-of-type(1) > label:nth-of-type(2) > select",
+      "texto": "Madrid (ITP 6 %)",
+      "mensaje": "Letra del campo a 14 px: Safari en iOS amplía la página al tocarlo (necesita ≥ 16 px).",
+      "datos": {
+        "fontSize": 14
+      }
+    },
+    {
+      "id": "R3",
+      "gravedad": "error",
+      "selector": "main > form.calc > label > input",
+      "texto": "Número de años del préstamo hipotecario",
+      "mensaje": "Letra del campo a 14 px: Safari en iOS amplía la página al tocarlo (necesita ≥ 16 px).",
+      "datos": {
+        "fontSize": 14
+      }
+    },
+    {
+      "id": "R4b",
+      "gravedad": "aviso",
+      "selector": "body > main > p.etiqueta",
+      "texto": "Resultado orientativo según los datos introducidos en el for",
+      "mensaje": "Texto de lectura a 13 px: cansa en móvil (recomendado ≥ 14 px).",
+      "datos": {
+        "fontSize": 13
+      }
+    },
+    {
+      "id": "R4a",
+      "gravedad": "error",
+      "selector": "body > footer.pie",
+      "texto": "© 2026 Ejemplo · Aviso legal · Privacidad",
+      "mensaje": "Texto a 10 px: por debajo del mínimo de Apple (11 pt), ilegible en un móvil.",
+      "datos": {
+        "fontSize": 10
+      }
+    },
+    {
+      "id": "R5d",
+      "gravedad": "aviso",
+      "selector": "form.calc > div.field-row:nth-of-type(1) > label:nth-of-type(2) > select",
+      "texto": "Madrid (ITP 6 %)",
+      "mensaje": "Al elegir «Comunidad Valenciana (ITP 10 %)» el desplegable la cortará.",
+      "datos": {
+        "textoPx": 214.5,
+        "utilPx": 173
+      }
+    },
+    {
+      "id": "R6",
+      "gravedad": "error",
+      "selector": null,
+      "mensaje": "Los elementos fijos tapan el 42 % de la pantalla.",
+      "datos": {
+        "fijos": [
+          {
+            "selector": "body > div.barra-fija:nth-of-type(1)",
+            "alto": 120,
+            "pct": 13.3
+          },
+          {
+            "selector": "body > div.cookies:nth-of-type(2)",
+            "alto": 260,
+            "pct": 28.9
+          }
+        ]
+      }
+    },
+    {
+      "id": "R7a",
+      "gravedad": "aviso",
+      "selector": "canvas#grafico",
+      "mensaje": "Canvas borroso: dibuja a 900 px y se muestra a 1200 px reales.",
+      "datos": {
+        "internoPx": 900,
+        "pantallaPx": 600,
+        "dpr": 2,
+        "proporcion": 0.75
+      }
+    },
+    {
+      "id": "R13",
+      "gravedad": "aviso",
+      "selector": "main > form.calc > label > input",
+      "texto": "Número de años del préstamo hipotecario",
+      "mensaje": "Separado 0 px de otro control (Material recomienda ≥ 8 dp entre objetivos).",
+      "datos": {
+        "otro": "main > form.calc > div.pasos:nth-of-type(2) > button.mini:nth-of-type(1)",
+        "eje": "vertical",
+        "hueco": 0
+      }
+    },
+    {
+      "id": "R13",
+      "gravedad": "aviso",
+      "selector": "main > form.calc > label > input",
+      "texto": "Número de años del préstamo hipotecario",
+      "mensaje": "Separado 0 px de otro control (Material recomienda ≥ 8 dp entre objetivos).",
+      "datos": {
+        "otro": "main > form.calc > div.pasos:nth-of-type(2) > button.mini:nth-of-type(2)",
+        "eje": "vertical",
+        "hueco": 0
+      }
+    },
+    {
+      "id": "R13",
+      "gravedad": "aviso",
+      "selector": "main > form.calc > div.pasos:nth-of-type(2) > button.mini:nth-of-type(1)",
+      "texto": "−",
+      "mensaje": "Separado 2 px de otro control (Material recomienda ≥ 8 dp entre objetivos).",
+      "datos": {
+        "otro": "main > form.calc > div.pasos:nth-of-type(2) > button.mini:nth-of-type(2)",
+        "eje": "horizontal",
+        "hueco": 2
+      }
+    }
+  ],
+  "control": "611158c5"
+}

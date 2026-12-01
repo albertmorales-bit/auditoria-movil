@@ -1,0 +1,161 @@
+{
+  "herramienta": "auditoria-movil",
+  "tipo": "navegador",
+  "version": "1.1.0",
+  "url": "http://localhost:8342/examples/04-tablet-y-apaisado/entrada/index.html",
+  "titulo": "Casos que solo fallan en tablet o en apaisado",
+  "viewport": {
+    "ancho": 829,
+    "alto": 390,
+    "dpr": 1,
+    "orientacion": "apaisado"
+  },
+  "anchoDocumento": 829,
+  "scrollLateral": false,
+  "totales": {
+    "R2b": 3,
+    "R2a": 1,
+    "R4c": 1,
+    "R6": 1,
+    "R11": 1,
+    "R12": 1,
+    "R13": 2
+  },
+  "recortados": {},
+  "canvas": [],
+  "resumen": {
+    "error": 3,
+    "aviso": 5,
+    "info": 2
+  },
+  "hallazgos": [
+    {
+      "id": "R2b",
+      "gravedad": "info",
+      "selector": "body > main > div.rango:nth-of-type(3) > input:nth-of-type(1)",
+      "texto": "Desde",
+      "mensaje": "Objetivo de 797×40 px: por debajo de 44 px (Apple por defecto, WCAG 2.5.5 AAA).",
+      "datos": {
+        "ancho": 797,
+        "alto": 40
+      }
+    },
+    {
+      "id": "R2b",
+      "gravedad": "info",
+      "selector": "body > main > div.rango:nth-of-type(3) > input:nth-of-type(2)",
+      "texto": "Hasta",
+      "mensaje": "Objetivo de 797×40 px: por debajo de 44 px (Apple por defecto, WCAG 2.5.5 AAA).",
+      "datos": {
+        "ancho": 797,
+        "alto": 40
+      }
+    },
+    {
+      "id": "R2a",
+      "gravedad": "error",
+      "selector": "body > main > div.acciones:nth-of-type(4) > button.icono:nth-of-type(2)",
+      "texto": "Ayuda",
+      "mensaje": "Objetivo de 20×20 px: su círculo de 24 px corta otro objetivo (WCAG 2.5.8).",
+      "datos": {
+        "ancho": 20,
+        "alto": 20,
+        "vecino": "body > main > div.acciones:nth-of-type(4) > button.grande:nth-of-type(1)"
+      }
+    },
+    {
+      "id": "R2b",
+      "gravedad": "aviso",
+      "selector": "body > main > div.suelto:nth-of-type(5) > button.icono",
+      "texto": "Información",
+      "mensaje": "Objetivo de 20×20 px: por debajo del mínimo de Apple (28 pt).",
+      "datos": {
+        "ancho": 20,
+        "alto": 20
+      }
+    },
+    {
+      "id": "R4c",
+      "gravedad": "aviso",
+      "selector": "body > header.cabecera > span.insignia",
+      "texto": "NUEVO",
+      "mensaje": "Microetiqueta a 10 px: por debajo del mínimo de Apple (11 pt).",
+      "datos": {
+        "fontSize": 10
+      }
+    },
+    {
+      "id": "R6",
+      "gravedad": "error",
+      "selector": null,
+      "mensaje": "Los elementos fijos tapan el 43 % de la pantalla.",
+      "datos": {
+        "fijos": [
+          {
+            "selector": "body > header.cabecera",
+            "alto": 72,
+            "pct": 18.5
+          },
+          {
+            "selector": "body > div.barra",
+            "alto": 96,
+            "pct": 24.6
+          }
+        ]
+      }
+    },
+    {
+      "id": "R11",
+      "gravedad": "error",
+      "selector": "body > main > div.mapa:nth-of-type(6)",
+      "texto": "Mapa de precios",
+      "mensaje": "touch-action: none en una zona de 797×360 px que puede llenar la pantalla: el usuario se queda sin sitio para desplazarse en vertical.",
+      "datos": {
+        "touchAction": "none",
+        "ancho": 797,
+        "alto": 360
+      }
+    },
+    {
+      "id": "R12",
+      "gravedad": "aviso",
+      "selector": null,
+      "mensaje": "Los elementos sticky tapan el 30 % de la pantalla al quedarse pegados (más 43 % de elementos fijos).",
+      "datos": {
+        "pegados": [
+          {
+            "selector": "body > main > div.resumen:nth-of-type(2)",
+            "alto": 120,
+            "pct": 29.6
+          }
+        ],
+        "pctFijos": 43.1
+      }
+    },
+    {
+      "id": "R13",
+      "gravedad": "aviso",
+      "selector": "body > main > div.rango:nth-of-type(3) > input:nth-of-type(1)",
+      "texto": "Desde",
+      "mensaje": "Separado 4 px de otro control (Material recomienda ≥ 8 dp entre objetivos).",
+      "datos": {
+        "otro": "body > main > div.rango:nth-of-type(3) > input:nth-of-type(2)",
+        "eje": "vertical",
+        "hueco": 4
+      }
+    },
+    {
+      "id": "R13",
+      "gravedad": "aviso",
+      "selector": "body > main > div.acciones:nth-of-type(4) > button.grande:nth-of-type(1)",
+      "texto": "Calcular",
+      "mensaje": "Separado 1 px de otro control (Material recomienda ≥ 8 dp entre objetivos).",
+      "datos": {
+        "otro": "body > main > div.acciones:nth-of-type(4) > button.icono:nth-of-type(2)",
+        "eje": "horizontal",
+        "hueco": 1
+      }
+    }
+  ],
+  "control": "1d9bb34c"
+}

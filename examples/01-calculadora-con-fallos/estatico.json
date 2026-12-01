@@ -1,0 +1,92 @@
+{
+  "herramienta": "auditoria-movil",
+  "tipo": "estatico",
+  "version": "1.0.0",
+  "raiz": "examples/01-calculadora-con-fallos/entrada",
+  "archivos": 2,
+  "resumen": {
+    "error": 2,
+    "aviso": 6,
+    "info": 2
+  },
+  "hallazgos": [
+    {
+      "id": "E12",
+      "gravedad": "info",
+      "archivo": "index.html",
+      "linea": 1,
+      "mensaje": "Falta <meta name=\"theme-color\">: la barra del navegador no toma el color de la marca."
+    },
+    {
+      "id": "E2",
+      "gravedad": "error",
+      "archivo": "index.html",
+      "linea": 5,
+      "mensaje": "maximum-scale=1 impide ampliar al 200 % (WCAG 1.4.4).",
+      "evidencia": "<meta name=\"viewport\" content=\"width=device-width, initial-scale=1, maximum-scale=1, viewport-fit=cover\">"
+    },
+    {
+      "id": "E6",
+      "gravedad": "error",
+      "archivo": "index.html",
+      "linea": 5,
+      "mensaje": "viewport-fit=cover sin ningún env(safe-area-inset-*): el contenido se mete bajo la muesca.",
+      "evidencia": "<meta name=\"viewport\" content=\"width=device-width, initial-scale=1, maximum-scale=1, viewport-fit=cover\">"
+    },
+    {
+      "id": "E8",
+      "gravedad": "aviso",
+      "archivo": "index.html",
+      "linea": 12,
+      "mensaje": "<img> sin width y height: la página salta al cargar la imagen (CLS).",
+      "evidencia": "<img src=\"data:image/gif;base64,R0lGODlhAQABAAAAACw=\" alt=\"\">"
+    },
+    {
+      "id": "E3",
+      "gravedad": "aviso",
+      "archivo": "index.html",
+      "linea": 19,
+      "mensaje": "type=\"number\" sin inputmode: con decimales con coma, algunos teclados no la ofrecen. Mejor type=\"text\" inputmode=\"decimal\".",
+      "evidencia": "<input type=\"number\" name=\"precio\" value=\"250000\">"
+    },
+    {
+      "id": "E4",
+      "gravedad": "aviso",
+      "archivo": "styles.css",
+      "linea": 3,
+      "mensaje": "100vh sin alternativa en dvh/svh: en el móvil la barra del navegador tapa el final.",
+      "evidencia": ".hero { min-height: 100vh }"
+    },
+    {
+      "id": "E5",
+      "gravedad": "info",
+      "archivo": "styles.css",
+      "linea": 10,
+      "mensaje": "1 regla(s) :hover fuera de @media (hover: hover): en táctil el estado se queda pegado. Líneas: 10."
+    },
+    {
+      "id": "E9",
+      "gravedad": "aviso",
+      "archivo": "styles.css",
+      "linea": 11,
+      "mensaje": "width: 420 px en un móvil de 360 px, fuera de @media (min-width): provoca scroll lateral.",
+      "evidencia": ".tabla-fija { width: 420px }"
+    },
+    {
+      "id": "E10",
+      "gravedad": "aviso",
+      "archivo": "styles.css",
+      "linea": 14,
+      "mensaje": "font-size: 10px = 10 px en móvil: por debajo del mínimo de Apple (11 pt).",
+      "evidencia": ".pie { font-size: 10px }"
+    },
+    {
+      "id": "E7",
+      "gravedad": "aviso",
+      "archivo": "styles.css",
+      "linea": 15,
+      "mensaje": "Barra fija abajo sin env(safe-area-inset-bottom): queda bajo la barra de inicio del iPhone.",
+      "evidencia": ".barra-fija"
+    }
+  ]
+}
