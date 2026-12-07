@@ -1,6 +1,16 @@
 ---
 name: auditoria-movil
-description: Auditoría especializada de cómo se ve y se usa una web en el móvil (vertical, apaisado y tablet pequeña), medida con scripts (no a ojo) - scroll lateral, botones pequeños o pegados (círculo de 24 px de WCAG 2.5.8), campos que hacen zoom en iPhone, desplegables y textos cortados, letra diminuta, scroll bloqueado por touch-action, barras fijas y sticky que tapan, canvas borrosos, viewport y zonas seguras. Úsala cuando pidan auditar, revisar o comprobar la versión móvil o responsive de una página o proyecto web ("se ve mal en el móvil", "revisa en móvil", "mobile audit", "responsive check"). No es para construir ni rediseñar.
+description: Audita con scripts (no a ojo) cómo se ve y se usa una web en el móvil, vertical, apaisado y tablet pequeña - scroll lateral, botones pequeños o pegados (WCAG 2.5.8), campos que hacen zoom en iPhone, textos cortados, letra diminuta, barras fijas que tapan, viewport y zonas seguras. Úsala cuando pidan auditar, revisar o comprobar la versión móvil o responsive de una web ("se ve mal en el móvil", "revisa en móvil", "mobile audit", "responsive check"); no sirve para construir ni rediseñar.
+summary: Measured mobile audit for any web page - horizontal scroll, small or crowded tap targets, iOS input zoom, clipped text, sticky bars and safe areas - scored 0-100 with a fix for every issue. Reports in Spanish.
+version: 1.1.0
+tags: [mobile, responsive, accessibility, wcag, audit, web, frontend, qa]
+keywords: [mobile audit, responsive check, tap target size, WCAG 2.5.8, horizontal scroll, iOS input zoom, viewport meta, safe area insets, touch-action, sticky header]
+use_cases:
+  - Check whether a website works well on phones before launch
+  - Find what causes horizontal scrolling and which element is responsible
+  - Detect tap targets that are too small or too close together (WCAG 2.2 2.5.8)
+  - Catch form fields that make iPhone zoom in when tapped
+  - Find fixed or sticky bars that cover too much of the screen, especially in landscape
 ---
 
 # Auditoría móvil
@@ -53,3 +63,9 @@ Devuelve al usuario: veredicto y nota (tal cual los da el script, incluido «pro
 
 - Para un hallazgo dudoso (posible falso positivo), haz una captura a ese ancho y compruébalo; si es falso, dilo y explica por qué en vez de borrarlo en silencio.
 - No propongas rediseños: solo el arreglo mínimo de cada fallo (p. ej. `font-size: 16px` en los campos, `min-height: 44px`, `grid-template-columns: 1fr` por debajo de 480 px).
+
+## Security notes
+
+- `scripts/recibir.js` starts a small HTTP server bound to `127.0.0.1` only (never exposed to the network). It exists so the browser can hand the measurement JSON back to disk without copy-paste. Every request needs a random per-run token, `--origen` restricts which site may post, file names are whitelisted (`^[a-z0-9_-]+\.json$`), bodies are capped at 2 MB and must be an auditoria-movil result.
+- The snippet in step 2 uses `fetch` only to `http://localhost:8399` (that local receiver) and `eval` only to run this skill's own measurement script, `scripts/auditoria-navegador.js`, which reads the page layout and returns JSON. It does not read cookies or browser storage; the only page text it keeps is short labels to name each finding, and the result stays on your machine: nothing is sent to any external server.
+- No shell commands, no deletions, no environment variables, no secrets, no dependencies. The scripts only read the audited files and write JSON/Markdown to the output folder you choose.
